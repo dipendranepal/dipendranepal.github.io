@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A six axis robotic arm scripted to position a pipette over addressed wells on a 96 well plate.">
+    <link rel="stylesheet" href="css/utils.css">
+    <link rel="stylesheet" href="css/style2.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/blogpost.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Robotic Arm Module for the Automation Platform | Dipendra Nepal</title>
+</head>
+
+<body>
+    <nav class="navigation max-width-1 m-auto">
+        <div class="nav-left">
+            <a href="index.html" class="nav-profile">
+                <img src="img/profile.jpg" alt="Dipendra Nepal">
+                <div class="nav-name-container">
+                    <div class="nav-name">
+                        <h2>Dipendra Nepal</h2>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="nav-right">
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#skills">Skills</a></li>
+                <li><a href="index.html#featured-projects">Projects</a></li>
+                <li><a href="index.html#experience">Experience</a></li>
+                <li><a href="index.html#publications">Publications</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="max-width-1 m-auto">
+        <hr>
+    </div>
+
+    <div class="video-section max-width-1 m-auto">
+        <div class="video-grid">
+            <img src="img/arm.jpg" alt="Six axis robotic arm used as the Z positioning module">
+            <img src="img/pipetter.jpg" alt="Pneumatic pipetter assembly carried by the arm">
+            <img src="img/poster_full.jpg" alt="System overview showing where the arm sits in the platform">
+        </div>
+    </div>
+
+    <div class="m-auto blog-post-content max-width-2 m-auto my-2">
+
+        <h1 class="font1">Robotic Arm Module for the Automation Platform</h1>
+
+        <div class="blogpost-meta">
+            <div class="author-info">
+                <div><span style="text-decoration: underline;">Dipendra Nepal</span></div>
+                <div><span style="text-decoration: underline;">Z Positioning &bull; Python &bull; Raspberry Pi</span></div>
+            </div>
+        </div>
+
+        <p class="font1">
+            This project covers the coarse positioning half of the automated pipetting workflow. A six
+        axis robotic arm running on a <b>Raspberry Pi</b> moves a pipette to an addressed well on a
+        standard plate, at which point the fine positioning stage takes over. It also served as a
+        platform for learning the practical side of servo control before committing decisions to the
+        thesis hardware.
+        </p>
+
+        <p class="font1">
+            I wrote the joint mapping and motion routines in <b>Python</b>, converting well coordinates
+        on the plate into joint angles and sequencing the moves so the arm approaches from above rather
+        than sweeping across neighbouring wells. A 96 well plate has 9 mm well spacing, which is
+        comfortably within the arm's repeatability but demands a properly registered coordinate frame
+        to avoid cumulative offset across the plate.
+        </p>
+
+        <p class="font1">
+            A colour sorting demonstration extended the work with <b>OpenCV</b>, using HSV thresholding
+        to identify and pick coloured objects. The lesson there was that lighting dominates: thresholds
+        tuned under one set of laboratory lights fail under another, so the practical answer was
+        controlled illumination rather than more elaborate detection.
+        </p>
+
+        <p class="font1">
+            The most useful thing this project taught me was procedural rather than theoretical. Servo
+        torque has to be enabled before any motion command is issued, otherwise commands are silently
+        accepted and nothing moves. Building a repeatable startup sequence that puts the arm into a
+        known state before anything else runs saved considerable debugging time and is a habit I carried
+        into the thesis work.
+        </p>
+
+        <div class="article-footer">
+            <p>
+                <strong>Technical Highlights</strong>:
+                Six Axis Arm Control, Python Motion Scripting, Raspberry Pi, OpenCV HSV Detection, Coordinate Frame Registration, 96 Well Plate Addressing
+            </p>
+        </div>
+
+    </div>
+
+    <div class="max-width-1 m-auto">
+        <hr>
+    </div>
+
+    <div class="footer">
+        <p>&copy; dipendranepal.com.np</p>
+    </div>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const toggle = document.querySelector(".mobile-menu-toggle");
+        const navLinks = document.querySelector(".nav-links");
+        if (!toggle || !navLinks) return;
+        toggle.addEventListener("click", () => navLinks.classList.toggle("active"));
+        navLinks.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => navLinks.classList.remove("active"));
+        });
+    });
+    </script>
+
+</body>
+</html>

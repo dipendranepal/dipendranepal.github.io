@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A delta mechanism micromanipulator using magnetic gearing to multiply encoder resolution.">
+    <link rel="stylesheet" href="css/utils.css">
+    <link rel="stylesheet" href="css/style2.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/blogpost.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Multi-Directional Wind Turbine | Dipendra Nepal</title>
+</head>
+
+<body>
+    <nav class="navigation max-width-1 m-auto">
+        <div class="nav-left">
+            <a href="index.html" class="nav-profile">
+                <img src="img/profile.jpg" alt="Dipendra Nepal">
+                <div class="nav-name-container">
+                    <div class="nav-name">
+                        <h2>Dipendra Nepal</h2>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="nav-right">
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#skills">Skills</a></li>
+                <li><a href="index.html#featured-projects">Projects</a></li>
+                <li><a href="index.html#experience">Experience</a></li>
+                <li><a href="index.html#publications">Publications</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="max-width-1 m-auto">
+        <hr>
+    </div>
+
+    <div class="video-section max-width-1 m-auto">
+        <div class="video-grid">
+            <img src="img/windturbine.svg" alt="Diagram of a hybrid Savonius Darrieus vertical axis rotor">
+        </div>
+    </div>
+
+    <div class="m-auto blog-post-content max-width-2 m-auto my-2">
+
+        <h1 class="font1">Design and Analysis of a Multi-Directional Wind Turbine</h1>
+
+        <div class="blogpost-meta">
+            <div class="author-info">
+                <div><span style="text-decoration: underline;">Dipendra Nepal</span></div>
+                <div><span style="text-decoration: underline;">Undergraduate Capstone &bull; Team Lead &bull; CFD and Numerical Analysis</span></div>
+            </div>
+        </div>
+
+        <p class="font1">
+            My undergraduate capstone project, carried out in 2021 and 2022 under the supervision of
+            <b>Mr. Abhishek Pandey</b>. I led the team. The objective was to evaluate how vertical axis
+            wind turbines perform when the wind has no fixed heading, and to compare designs on that basis.
+        </p>
+
+        <p class="font1">
+            A horizontal axis turbine has to yaw into the wind to work well, which costs energy, adds a
+            mechanism, and responds slowly when the wind direction is unsteady. A vertical axis rotor
+            accepts wind from any heading without reorienting, which makes it attractive wherever flow is
+            turbulent or shifting — near buildings, in complex terrain, at small scale.
+        </p>
+
+        <p class="font1">
+            We designed turbines combining <b>Savonius and Darrieus blades</b> on a single rotor, which
+            trades on the complementary weaknesses of each. A Savonius rotor is drag driven: it starts
+            reliably at low wind speed but its efficiency ceiling is low. A Darrieus rotor is lift driven
+            and considerably more efficient, but produces little starting torque and often will not
+            self start at all. Putting them on a common shaft lets the Savonius section bring the rotor up
+            to speed, at which point the Darrieus blades take over and carry the useful power.
+        </p>
+
+        <p class="font1">
+            The analysis used <b>Computational Fluid Dynamics</b> alongside numerical methods, examining
+            the fluid–structure interaction and the energy conversion behaviour across several
+            configurations. Getting meaningful results from a vertical axis rotor is harder than for a
+            horizontal one: blade angle of attack changes continuously through every revolution, the
+            downstream blades pass through the wake shed by the upstream ones, and the flow is unsteady by
+            construction rather than by accident.
+        </p>
+
+        <p class="font1">
+            As team lead I divided the work across the group, kept the modelling assumptions consistent
+            between us so results could actually be compared, and coordinated reporting to our supervisor.
+            The project is where I first learned that a simulation is only as trustworthy as the
+            assumptions behind it, and that the useful engineering output is usually a comparison between
+            designs rather than an absolute number.
+        </p>
+
+        <div class="article-footer">
+            <p>
+                <strong>Design and Analysis</strong>:
+                Computational Fluid Dynamics, Numerical Methods, Fluid Structure Interaction, Turbomachinery, Savonius and Darrieus Rotor Design, Team Leadership
+            </p>
+        </div>
+
+    </div>
+
+    <div class="max-width-1 m-auto">
+        <hr>
+    </div>
+
+    <div class="footer">
+        <p>&copy; dipendranepal.com.np</p>
+    </div>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const toggle = document.querySelector(".mobile-menu-toggle");
+        const navLinks = document.querySelector(".nav-links");
+        if (!toggle || !navLinks) return;
+        toggle.addEventListener("click", () => navLinks.classList.toggle("active"));
+        navLinks.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => navLinks.classList.remove("active"));
+        });
+    });
+    </script>
+
+</body>
+</html>

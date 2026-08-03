@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HVAC design work for commercial buildings in Kathmandu, from load calculation to commissioning.">
+    <link rel="stylesheet" href="css/utils.css">
+    <link rel="stylesheet" href="css/style2.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/blogpost.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Commercial HVAC System Design | Dipendra Nepal</title>
+</head>
+
+<body>
+    <nav class="navigation max-width-1 m-auto">
+        <div class="nav-left">
+            <a href="index.html" class="nav-profile">
+                <img src="img/profile.jpg" alt="Dipendra Nepal">
+                <div class="nav-name-container">
+                    <div class="nav-name">
+                        <h2>Dipendra Nepal</h2>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="nav-right">
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#skills">Skills</a></li>
+                <li><a href="index.html#featured-projects">Projects</a></li>
+                <li><a href="index.html#experience">Experience</a></li>
+                <li><a href="index.html#publications">Publications</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="max-width-1 m-auto">
+        <hr>
+    </div>
+
+    <div class="video-section max-width-1 m-auto">
+        <div class="video-grid">
+            <img src="img/hvac_hero.jpg" alt="Rooftop VRV condenser array with insulated refrigerant pipework">
+            <img src="img/hvac_piping.jpg" alt="Refrigerant pipe runs routed across the roof slab">
+            <img src="img/hvac.jpg" alt="Axial fan bank mounted above an air handling unit">
+            <img src="img/hvac_condensers.jpg" alt="Condenser units on plinths with cable tray routing">
+            <img src="img/hvac_diffuser.jpg" alt="Four way ceiling diffuser in a suspended ceiling">
+            <img src="img/hvac_nameplate.jpg" alt="Outdoor unit nameplate showing capacity and refrigerant charge">
+        </div>
+    </div>
+
+    <div class="m-auto blog-post-content max-width-2 m-auto my-2">
+
+        <h1 class="font1">Commercial HVAC System Design</h1>
+
+        <div class="blogpost-meta">
+            <div class="author-info">
+                <div><span style="text-decoration: underline;">Dipendra Nepal</span></div>
+                <div><span style="text-decoration: underline;">Load Calculation &bull; Equipment Sizing &bull; Commissioning</span></div>
+            </div>
+        </div>
+
+        <p class="font1">
+            Before graduate school I worked as an HVAC design engineer at Himal Refrigeration in
+        Kathmandu, on cooling systems for commercial buildings. The work ran from initial calculations
+        through to systems operating on site.
+        </p>
+
+        <p class="font1">
+            The starting point on any project was the <b>thermal load calculation</b>: building envelope,
+        glazing, orientation, occupancy, lighting and equipment loads, and the ventilation requirement.
+        That total determines everything downstream, and getting it wrong in either direction is
+        expensive. Oversized equipment short cycles, dehumidifies poorly and costs more than it needed
+        to; undersized equipment simply fails to hold setpoint on the days it matters.
+        </p>
+
+        <p class="font1">
+            From the load I selected and sized equipment — <b>VRV condensing units</b>, air handling
+        units and ventilation fans — then developed pipe and duct layouts and coordination drawings
+        in <b>Revit and AutoCAD</b>. Routing services in a commercial building is largely a
+        coordination problem: mechanical work shares a ceiling void and a roof slab with structure,
+        electrical trays, plumbing and sprinklers, and the shortest route on paper is frequently the
+        one that cannot physically be installed.
+        </p>
+
+        <p class="font1">
+            I stayed with projects through installation, testing and commissioning. That is the part of
+        the work that does not appear in the drawing set: access that is tight enough to make a damper
+        unreachable, balancing that reveals a branch starved because of an unrecorded site change, and
+        equipment that performs differently from its catalogue curve. Following designs to that stage
+        changed how I approach tolerance and serviceability in mechanical design generally, including in
+        the research work I do now.
+        </p>
+
+        <div class="article-footer">
+            <p>
+                <strong>Scope of Work</strong>:
+                Cooling Load Calculation, VRV and AHU Selection, Refrigerant Pipe and Duct Layout, Revit and AutoCAD Drawings, Site Coordination, Testing and Commissioning
+            </p>
+        </div>
+
+    </div>
+
+    <div class="max-width-1 m-auto">
+        <hr>
+    </div>
+
+    <div class="footer">
+        <p>&copy; dipendranepal.com.np</p>
+    </div>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const toggle = document.querySelector(".mobile-menu-toggle");
+        const navLinks = document.querySelector(".nav-links");
+        if (!toggle || !navLinks) return;
+        toggle.addEventListener("click", () => navLinks.classList.toggle("active"));
+        navLinks.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => navLinks.classList.remove("active"));
+        });
+    });
+    </script>
+
+</body>
+</html>

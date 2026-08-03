@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A delta mechanism micromanipulator using magnetic gearing to multiply encoder resolution.">
+    <link rel="stylesheet" href="css/utils.css">
+    <link rel="stylesheet" href="css/style2.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/blogpost.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Open Micro-Manipulator: Build and Evaluation | Dipendra Nepal</title>
+</head>
+
+<body>
+    <nav class="navigation max-width-1 m-auto">
+        <div class="nav-left">
+            <a href="index.html" class="nav-profile">
+                <img src="img/profile.jpg" alt="Dipendra Nepal">
+                <div class="nav-name-container">
+                    <div class="nav-name">
+                        <h2>Dipendra Nepal</h2>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="nav-right">
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#skills">Skills</a></li>
+                <li><a href="index.html#featured-projects">Projects</a></li>
+                <li><a href="index.html#experience">Experience</a></li>
+                <li><a href="index.html#publications">Publications</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="max-width-1 m-auto">
+        <hr>
+    </div>
+
+    <div class="video-section max-width-1 m-auto">
+        <div class="video-grid">
+            <img src="img/delta.jpg" alt="Assembled micro-manipulator with steppers and magnetic gear rings">
+            <img src="img/delta_assembly.jpg" alt="Assembling a parallelogram linkage by hand">
+            <img src="img/delta_linkages.jpg" alt="Three completed parallelogram linkages">
+            <img src="img/delta_gear.jpg" alt="Magnetic gear ring on the motor output">
+            <img src="img/delta_motor.jpg" alt="Stepper motor in its printed mount">
+            <img src="img/delta_encoder.jpg" alt="Magnetic rotary encoder breakout board">
+        </div>
+    </div>
+
+    <div class="m-auto blog-post-content max-width-2 m-auto my-2">
+
+        <h1 class="font1">Open Micro-Manipulator: Build and Evaluation</h1>
+
+        <div class="blogpost-meta">
+            <div class="author-info">
+                <div><span style="text-decoration: underline;">Dipendra Nepal</span></div>
+                <div><span style="text-decoration: underline;">Parallel Kinematics &bull; Magnetic Gearing &bull; Design Evaluation</span></div>
+            </div>
+        </div>
+
+        <p class="font1">
+            The first phase of my directed independent study was to build and evaluate an existing
+            design rather than start from a blank sheet. The candidate was the
+            <a href="https://github.com/0x23/MicroManipulatorStepper" target="_blank" rel="noopener">Open
+            Micro-Manipulator</a>, an open source three axis motion platform by 0x23. It uses a parallel
+            kinematic structure with miniature ball joints, off the shelf stepper motors under closed loop
+            control, and a magnetic gearing arrangement that multiplies the resolution of low cost
+            magnetic rotary encoders by roughly thirty times, giving commanded steps down to about 50 nm.
+        </p>
+
+        <p class="font1">
+            I built it. That meant printing and finishing the structural parts, assembling the
+            parallelogram linkages from brass rod and printed blocks, fitting the ball joints, mounting the
+            motors and magnetic gear rings, wiring the encoders, and bringing up the firmware and
+            calibration routine. The linkage assembly in particular is fiddly work: rod length has to be
+            consistent between the two sides of each parallelogram or the kinematics carry a built in
+            error the controller cannot see.
+        </p>
+
+        <p class="font1">
+            The evaluation is the part that mattered. <b>Resolution and accuracy are not the same
+            quantity</b>, and the gap between them turned out to be the deciding factor. The device
+            resolves 50 nm steps because the encoder and gearing say so; whether the tip is actually where
+            the controller believes it is depends on the mechanical chain — ball joint constraint and
+            friction, consistency of linkage rod length, print quality at the joint seats, and thermal
+            drift in printed structural parts. For our application the settling behaviour and repeatability
+            were not good enough to build a laboratory instrument on, and the project's own documentation
+            is candid that absolute accuracy is significantly worse than resolution.
+        </p>
+
+        <p class="font1">
+            Reaching that conclusion with hardware in hand rather than from a datasheet was the value of
+            the exercise, and it shaped what came next. A three axis parallel structure with many ball
+            joints in series accumulates error at every one of them. Constraining the problem to planar
+            motion — which is what positioning over a plate actually requires — removes most of those
+            joints, and that is the reasoning behind the <b>five bar pantograph</b> I moved on to in the
+            second phase. Fewer joints, fewer error sources, and a geometry whose reduction ratio can be
+            tuned by changing link length.
+        </p>
+
+        <div class="article-footer">
+            <p>
+                <strong>Skills Applied</strong>:
+                Parallel Kinematics, Magnetic Gearing, Magnetic Rotary Encoders, Closed Loop Stepper Drive, Precision Assembly, Design Evaluation and Trade Off Analysis
+            </p>
+        </div>
+
+    </div>
+
+    <div class="max-width-1 m-auto">
+        <hr>
+    </div>
+
+    <div class="footer">
+        <p>&copy; dipendranepal.com.np</p>
+    </div>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const toggle = document.querySelector(".mobile-menu-toggle");
+        const navLinks = document.querySelector(".nav-links");
+        if (!toggle || !navLinks) return;
+        toggle.addEventListener("click", () => navLinks.classList.toggle("active"));
+        navLinks.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => navLinks.classList.remove("active"));
+        });
+    });
+    </script>
+
+</body>
+</html>

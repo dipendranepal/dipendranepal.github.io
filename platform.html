@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A five bar parallel pantograph stage for sub micron pipette positioning over 96 well plates.">
+    <link rel="stylesheet" href="css/utils.css">
+    <link rel="stylesheet" href="css/style2.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/blogpost.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Laboratory Automation Platform | Dipendra Nepal</title>
+</head>
+
+<body>
+    <nav class="navigation max-width-1 m-auto">
+        <div class="nav-left">
+            <a href="index.html" class="nav-profile">
+                <img src="img/profile.jpg" alt="Dipendra Nepal">
+                <div class="nav-name-container">
+                    <div class="nav-name">
+                        <h2>Dipendra Nepal</h2>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="nav-right">
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#skills">Skills</a></li>
+                <li><a href="index.html#featured-projects">Projects</a></li>
+                <li><a href="index.html#experience">Experience</a></li>
+                <li><a href="index.html#publications">Publications</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="max-width-1 m-auto">
+        <hr>
+    </div>
+
+    <div class="video-section max-width-1 m-auto">
+        <div class="video-grid">
+            <img src="img/poster_full.jpg" alt="Research forum poster on the automated platform">
+            <img src="img/stage_exploded.jpg" alt="Exploded view of the stage assembly">
+            <img src="img/stage_baseplate.jpg" alt="Base plate with plate pocket and rail mounting holes">
+            <img src="img/stage_plate.jpg" alt="Recessed plate that locates the microwell plate">
+            <img src="img/stage_bracket.jpg" alt="Printed bracket clamping an aluminium extrusion rail">
+            <img src="img/stage_hub.jpg" alt="Curved hub holding two extrusion rails">
+            <img src="img/delta_linkage_hand.jpg" alt="Precision linkage assembly from the mechanism study">
+        </div>
+    </div>
+
+    <div class="m-auto blog-post-content max-width-2 m-auto my-2">
+
+        <h1 class="font1">Laboratory Automation Platform</h1>
+
+        <div class="blogpost-meta">
+            <div class="author-info">
+                <div><span style="text-decoration: underline;">Dipendra Nepal</span></div>
+                <div><span style="text-decoration: underline;">MS Thesis &bull; Precision Positioning &bull; Fixture Design and 3D Printing</span></div>
+            </div>
+        </div>
+
+        <p class="font1">
+            My MS thesis is a positioning platform for automating repetitive laboratory handling. The task
+            is a well defined motion problem: move a tip to an addressed well on a standard 96 well plate,
+            descend, dispense, and repeat several hundred times without drift. Wells sit on a 9 mm pitch,
+            so the accuracy the mechanism has to hold is a small fraction of that spacing across the full
+            extent of the plate. Doing it by hand is slow and consistency degrades as the operator tires;
+            the platform is the hardware that removes the operator from the loop.
+        </p>
+
+        <p class="font1">
+            The work sits inside a larger modular system our lab is building, <b>iEye</b>, which is
+            organised as self contained modules — XY translation, Z positioning, liquid handling,
+            imaging, and data handling — so that each can be developed and swapped independently. My
+            module is sample preparation: a motorised stage, a six axis robotic arm, and a pneumatic
+            pipetter working together. I presented this work as first author at the
+            <b>2nd Annual Shelby Hall Graduate Research Forum</b> at the University of South Alabama,
+            with Scottland Cambridge Cooper and Prof. Dhananjay Tambe; the poster is archived in the
+            university repository at
+            <a href="https://jagworks.southalabama.edu/southalabama-shgrf-posters/44/" target="_blank" rel="noopener">JagWorks@USA</a>.
+            The work is supported by the Department of Mechanical and Biomedical Engineering and the
+            Center for Lung Biology.
+        </p>
+
+        <p class="font1">
+            The parts shown above are the stage and plate fixturing I designed and printed. A base plate
+            carries a pocket that receives a recessed carrier plate, which in turn locates the plate at a
+            known position. Two bracket types clamp the aluminium extrusion rails that form the frame:
+            one takes a single rail, and the curved hub takes two, holding them at a fixed included angle.
+        </p>
+
+        <p class="font1">
+            Fixturing sounds like the trivial part of a precision instrument and is not. Every position
+            the system reaches is measured relative to the plate, so any looseness or ambiguity in how the
+            plate seats propagates directly into positioning error. The pocket has to locate the plate
+            repeatably without needing force to seat it, and the brackets have to constrain the extrusion
+            in every direction that matters while still printing without support.
+        </p>
+
+        <p class="font1">
+            Alongside the thesis I completed a directed independent study on precision mechanisms, working
+            through a magnetically geared delta stage and then a <b>five bar parallel pantograph</b>. In a
+            five bar linkage, two motors fixed at the base drive four coupled links meeting at the end
+            effector. Neither motor rides on the moving structure, so the arms carry no motor mass, and
+            the linkage geometry acts as a reduction between motor rotation and tip travel — a given
+            angular resolution at the motor produces a much finer displacement at the tip.
+            The link design is covered in detail on the
+            <a href="pantograph.html">five bar pantograph page</a>.
+        </p>
+
+        <p class="font1">
+            Each of the four links is built as a pair of pieces, eight printed parts in total, with the
+            pivot bosses offset toward the touching faces. A single piece link runs out of travel when the
+            pivots collide before the workspace is swept; splitting each link and offsetting the bosses
+            clears that interference and allows the mechanism through its full range. The links also carry
+            five Chicago screw positions along their length, so effective link length can be changed
+            between tests without reprinting.
+        </p>
+
+        <p class="font1">
+            My advisor's view is that the two strands are stronger together: the platform gives the
+            automation a real application, and the pantograph gives it resolution a conventional stage
+            would not reach. Integrating them is where the work is heading — closed loop steppers with
+            absolute encoders on a shared CAN bus for the plane of the plate, and a voice coil for
+            vertical motion, mounted on the frame the printed fixtures carry.
+        </p>
+
+        <div class="article-footer">
+            <p>
+                <strong>Design and Analysis</strong>:
+                Laboratory Automation, Fusion 360 Part Design, Design for Additive Manufacturing, Extrusion Frame Fixturing, Locating and Tolerance Selection, Five Bar Parallel Kinematics
+            </p>
+        </div>
+
+    </div>
+
+    <div class="max-width-1 m-auto">
+        <hr>
+    </div>
+
+    <div class="footer">
+        <p>&copy; dipendranepal.com.np</p>
+    </div>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const toggle = document.querySelector(".mobile-menu-toggle");
+        const navLinks = document.querySelector(".nav-links");
+        if (!toggle || !navLinks) return;
+        toggle.addEventListener("click", () => navLinks.classList.toggle("active"));
+        navLinks.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => navLinks.classList.remove("active"));
+        });
+    });
+    </script>
+
+</body>
+</html>
