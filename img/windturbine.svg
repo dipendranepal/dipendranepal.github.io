@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Hybrid Savonius Darrieus vertical axis wind turbine">
+  <rect width="800" height="600" fill="#eef3f6"/>
+
+  <defs>
+    <marker id="wa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9 z" fill="#7d8a92"/>
+    </marker>
+    <marker id="ra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9 z" fill="#e63946"/>
+    </marker>
+  </defs>
+
+  <!-- omni-directional wind -->
+  <g stroke="#7d8a92" stroke-width="2.4" fill="none" marker-end="url(#wa)" opacity="0.75">
+    <line x1="60"  y1="150" x2="185" y2="185"/>
+    <line x1="45"  y1="300" x2="180" y2="300"/>
+    <line x1="60"  y1="450" x2="185" y2="415"/>
+    <line x1="745" y1="170" x2="625" y2="205"/>
+    <line x1="755" y1="430" x2="628" y2="395"/>
+  </g>
+  <text x="52" y="128" font-family="Georgia, serif" font-size="17" fill="#7d8a92">wind from any heading</text>
+
+  <!-- tower and hubs -->
+  <line x1="400" y1="95" x2="400" y2="520" stroke="#463f3a" stroke-width="9" stroke-linecap="round"/>
+  <ellipse cx="400" cy="98"  rx="52" ry="12" fill="#c3cfd6" stroke="#463f3a" stroke-width="2.5"/>
+  <ellipse cx="400" cy="500" rx="52" ry="12" fill="#c3cfd6" stroke="#463f3a" stroke-width="2.5"/>
+
+  <!-- Darrieus blades: troposkein curves -->
+  <g fill="none" stroke="#463f3a" stroke-width="7" stroke-linecap="round">
+    <path d="M400 98 C 232 190, 232 410, 400 500"/>
+    <path d="M400 98 C 568 190, 568 410, 400 500"/>
+  </g>
+  <g fill="none" stroke="#8fa3ad" stroke-width="2.5" stroke-linecap="round">
+    <path d="M400 98 C 250 192, 250 408, 400 500"/>
+    <path d="M400 98 C 550 192, 550 408, 400 500"/>
+  </g>
+
+  <!-- Savonius rotor at mid height -->
+  <g>
+    <ellipse cx="400" cy="238" rx="86" ry="20" fill="#c3cfd6" stroke="#463f3a" stroke-width="2.5"/>
+    <path d="M400 238 C 400 238, 314 238, 314 300 L314 362 C 314 300, 400 300, 400 362 Z"
+          fill="#e63946" opacity="0.88" stroke="#a8232e" stroke-width="2"/>
+    <path d="M400 238 C 400 238, 486 238, 486 300 L486 362 C 486 300, 400 300, 400 362 Z"
+          fill="#f07178" opacity="0.88" stroke="#a8232e" stroke-width="2"/>
+    <ellipse cx="400" cy="362" rx="86" ry="20" fill="#d9e3e9" stroke="#463f3a" stroke-width="2.5"/>
+    <line x1="400" y1="238" x2="400" y2="362" stroke="#463f3a" stroke-width="5"/>
+  </g>
+
+  <!-- rotation -->
+  <path d="M470 150 A 78 78 0 0 1 336 150" fill="none" stroke="#e63946" stroke-width="3"
+        marker-end="url(#ra)"/>
+
+  <!-- base -->
+  <rect x="318" y="516" width="164" height="16" rx="5" fill="#463f3a"/>
+  <rect x="292" y="532" width="216" height="12" rx="4" fill="#8fa3ad"/>
+
+  <!-- labels -->
+  <g font-family="Georgia, serif" font-size="18" fill="#463f3a">
+    <line x1="540" y1="300" x2="500" y2="300" stroke="#7d8a92" stroke-width="1.6"/>
+    <text x="548" y="296">Savonius rotor</text>
+    <text x="548" y="318" font-size="14" fill="#7d8a92">drag driven, self starting</text>
+
+    <line x1="228" y1="196" x2="268" y2="205" stroke="#7d8a92" stroke-width="1.6"/>
+    <text x="60" y="192">Darrieus blades</text>
+    <text x="60" y="214" font-size="14" fill="#7d8a92">lift driven, high efficiency</text>
+  </g>
+
+  <text x="400" y="572" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#7d8a92">
+    Hybrid vertical axis rotor — combined Savonius and Darrieus
+  </text>
+</svg>
