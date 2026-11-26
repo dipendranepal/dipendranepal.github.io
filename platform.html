@@ -130,11 +130,35 @@
             The two strands now work together as one platform. A motor driven <b>XY gantry</b> makes the
             large moves across the plate, the <b>five bar pantograph</b> makes the final fine moves, and the
             <b>robot arm</b> handles the plates. The pantograph is driven by closed loop stepper motors with
-            built in absolute encoders on a shared <b>CAN bus</b>, and in testing it reached about
+            built in absolute encoders on a shared <b>CAN bus</b>, and it is designed for about
             <b>2 &micro;m resolution</b>. I built and tested each part, changed the design when something did
             not work, and made the drawings, parts lists and assembly instructions. The pantograph design
             was submitted to the university as an <b>invention disclosure</b>.
         </p>
+
+
+        <h2 class="font1" style="margin-top:2rem;">The built system</h2>
+        <p class="font1">Short clips of the platform running in the lab (gantry and arm sped up 10&times;).</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin:1rem 0 1.5rem;">
+            <figure style="margin:0;">
+                <video src="videos/platform-gantry.mp4" autoplay muted loop playsinline preload="metadata" style="width:100%;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.12);"></video>
+                <figcaption style="font-size:0.85rem;color:#666;margin-top:0.4rem;text-align:center;">XY gantry moving the stage</figcaption>
+            </figure>
+            <figure style="margin:0;">
+                <video src="videos/platform-arm.mp4" autoplay muted loop playsinline preload="metadata" style="width:100%;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.12);"></video>
+                <figcaption style="font-size:0.85rem;color:#666;margin-top:0.4rem;text-align:center;">Robot arm pick and place</figcaption>
+            </figure>
+            <figure style="margin:0;">
+                <video src="videos/platform-shaker.mp4" autoplay muted loop playsinline preload="metadata" style="width:100%;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.12);"></video>
+                <figcaption style="font-size:0.85rem;color:#666;margin-top:0.4rem;text-align:center;">Orbital shaker</figcaption>
+            </figure>
+        </div>
+        <div style="margin:0 0 2rem;">
+            <figure style="margin:0;">
+                <video src="videos/platform-wellplate-sim.mp4" autoplay muted loop playsinline preload="metadata" style="width:100%;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.12);"></video>
+                <figcaption style="font-size:0.85rem;color:#666;margin-top:0.4rem;text-align:center;">Simulation (iMARS): pantograph stepping between well positions</figcaption>
+            </figure>
+        </div>
 
         <div class="article-footer">
             <p>

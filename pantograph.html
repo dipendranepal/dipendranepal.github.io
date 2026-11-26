@@ -109,10 +109,28 @@
         <p class="font1">
             The parts are modelled in <b>Fusion 360</b>, printed, and assembled into a working stage. It is
             driven by closed loop stepper motors with built in 17 bit absolute encoders on a shared
-            <b>CAN bus</b>, and in testing it reached about <b>2 &micro;m resolution</b>. The design, with its
+            <b>CAN bus</b>, and it is designed for about <b>2 &micro;m resolution</b>. The design, with its
             adjustable links, was submitted to the University of South Alabama as an <b>invention
             disclosure</b>.
         </p>
+
+
+        <h2 class="font1" style="margin-top:2rem;">Path simulation</h2>
+        <p class="font1">The iMARS browser simulator was used to check the linkage kinematics before running the hardware. It traces a commanded path and plots motor position, velocity and acceleration, and probe speed. These clips are simulations, not hardware tests.</p>
+        <div style="display:grid;gap:1.2rem;margin:1rem 0 2rem;">
+            <figure style="margin:0;">
+                <video src="videos/pantograph-line-sim.mp4" autoplay muted loop playsinline preload="metadata" style="width:100%;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.12);"></video>
+                <figcaption style="font-size:0.85rem;color:#666;margin-top:0.4rem;text-align:center;">Simulation (iMARS): straight line</figcaption>
+            </figure>
+            <figure style="margin:0;">
+                <video src="videos/pantograph-circle-sim.mp4" autoplay muted loop playsinline preload="metadata" style="width:100%;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.12);"></video>
+                <figcaption style="font-size:0.85rem;color:#666;margin-top:0.4rem;text-align:center;">Simulation (iMARS): circle</figcaption>
+            </figure>
+            <figure style="margin:0;">
+                <video src="videos/pantograph-sine-sim.mp4" autoplay muted loop playsinline preload="metadata" style="width:100%;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.12);"></video>
+                <figcaption style="font-size:0.85rem;color:#666;margin-top:0.4rem;text-align:center;">Simulation (iMARS): sine wave</figcaption>
+            </figure>
+        </div>
 
         <div class="article-footer">
             <p>
